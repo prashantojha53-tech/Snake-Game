@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Snake Game</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+</head>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: gray;
+    }
+
+    h1 {
+        color: #006064;
+    }
+
+    .game-area {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+    }
+
+    canvas {
+        background: repeating-linear-gradient(45deg,
+                #c8e6c9,
+                #c8e6c9 20px,
+                #a5d6a7 20px,
+                #a5d6a7 40px);
+        border: 3px solid #004d40;
+    }
+
+    .controls {
+        margin-top: 15px;
+    }
+
+    button,
+    select {
+        background: linear-gradient(135deg, #26a69a, #00796b);
+        color: red;
+        border: none;
+        border-radius: 50px;
+        padding: 8px 18px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0, 150, 136, 0.4);
+        margin: 5px;
+        /* padding: 5px 10px; */
+    }
+
+    button:hover {
+        background: linear-gradient(135deg, #80cbc4, #26a69a);
+        color: #00332e;
+        transform: scale(1.08);
+        box-shadow: 0 6px 15px rgba(0, 150green, 136blue, 0.7);
+    }
+
+    /* button:active {
+        transform: scale(0.95);
+    } */
+</style>
+
+<body>
+    <h1>Snake Game</h1>
+    <div class="game-area">
+        <canvas id="gameCanvas" width="600" height="500"></canvas>
+    </div>
+    <div class="controls">
+        <label>Speed:
+            <select id="speedSelect">
+                <option value="350">Very Slow</option>
+                <option value="280" selected>Slow</option>
+                <option value="180">Medium</option>
+                <option value="120">Fast</option>
+
+            </select>
+        </label>
+        <button onclick="resetGame()">Reset</button>
+        <button onclick="startGame()">Start</button>
+        <button onclick="togglePause()">Play / Pause</button>
+    </div>
+    <p id="scoreDisplay">Score: 0</p>
+    <script src="script.js"></script>
+</body>
+
+</html>
